@@ -1,0 +1,10 @@
+flowchart TD
+    Start([GPIO Blink]) --> Init[uint8_t state = 0]
+    Init --> LoopStart{state < 10?}
+    LoopStart -->|Yes| SetHigh[GPIO_PIN_SET PA5]
+    SetHigh --> Delay1[delay_ms 500]
+    Delay1 --> SetLow[GPIO_PIN_RESET PA5]
+    SetLow --> Delay2[delay_ms 500]
+    Delay2 --> Increment[state = state + 1]
+    Increment --> LoopStart
+    LoopStart -->|No| Done([Done])

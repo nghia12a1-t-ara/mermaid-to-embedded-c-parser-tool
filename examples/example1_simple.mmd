@@ -1,0 +1,8 @@
+flowchart TD
+    Start([Start Program]) --> Init[int x = 10]
+    Init --> Check{x > 5?}
+    Check -->|Yes| CalcDouble[int result = x * 2]
+    Check -->|No| SetZero[int result = 0]
+    CalcDouble --> Output[/Print result/]
+    SetZero --> Output
+    Output --> End([End Program])

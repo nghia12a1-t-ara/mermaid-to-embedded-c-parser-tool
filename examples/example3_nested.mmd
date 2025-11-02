@@ -1,0 +1,11 @@
+flowchart TD
+    Start([Start]) --> Init[int x = 15]
+    Init --> Check1{x > 10?}
+    Check1 -->|Yes| Check2{x > 20?}
+    Check1 -->|No| SetOne[int result = 1]
+    Check2 -->|Yes| SetThree[int result = 3]
+    Check2 -->|No| SetTwo[int result = 2]
+    SetOne --> Output[/Print result/]
+    SetThree --> Output
+    SetTwo --> Output
+    Output --> End([End])

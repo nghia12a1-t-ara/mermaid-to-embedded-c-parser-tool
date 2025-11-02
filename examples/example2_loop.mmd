@@ -1,0 +1,9 @@
+flowchart TD
+    Start([Start]) --> InitI[int i = 0]
+    InitI --> InitSum[int sum = 0]
+    InitSum --> LoopCheck{i < 10?}
+    LoopCheck -->|Yes| AddSum[sum = sum + i]
+    AddSum --> Increment[i = i + 1]
+    Increment --> LoopCheck
+    LoopCheck -->|No| Output[/Print sum/]
+    Output --> End([End])

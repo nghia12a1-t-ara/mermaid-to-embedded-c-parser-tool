@@ -1,0 +1,141 @@
+Thought for 2sDựa trên POC hiện tại, tôi đề xuất roadmap cải tiến theo thứ tự ưu tiên:
+
+## Phase 1: Hoàn thiện Core Features (1-2 tuần)
+
+### 1. **Type System & Variable Declaration**
+
+**Hiện tại:** Tất cả biến đều là `int`
+**Cải tiến:**
+
+- Parse type annotations từ node labels
+- Hỗ trợ: int, float, char, uint8_t, uint16_t, uint32_t
+- Auto-detect type nếu không khai báo
+
+### 2. **Function Support**
+
+- Parse function calls
+- Generate function prototypes
+- Support parameters và return values
+
+
+### 3. **Array & Pointer Operations**
+
+- Embedded code thường dùng arrays/pointers nhiều
+- Critical cho hardware access
+
+
+### 4. **Better Error Handling**
+
+- Validate flowchart syntax trước khi convert
+- Detect infinite loops, unreachable code
+- Warning cho bad practices
+
+
+## Phase 2: Embedded-Specific Features (2-4 tuần)
+
+### 5. **Hardware Abstraction**
+
+```mermaid
+Failed to render diagram
+```
+
+- Macro cho GPIO operations
+- Timer/delay functions
+- Interrupt handlers notation
+
+
+### 6. **RTOS Patterns**
+
+```mermaid
+Failed to render diagram
+```
+
+- FreeRTOS task templates
+- Semaphore/mutex patterns
+- Queue operations
+
+
+### 7. **Memory Optimization**
+
+- Generate code với memory constraints
+- Static allocation preference
+- Stack usage estimation
+
+
+## Phase 3: Developer Experience (1-2 tuần)
+
+### 8. **CLI Enhancements**
+
+```shellscript
+# Batch conversion
+flowchart2c convert *.mmd --output-dir ./generated
+
+# Watch mode
+flowchart2c watch ./diagrams --auto-compile
+
+# Config file support
+flowchart2c --config .flowchart2c.json
+```
+
+### 9. **Code Templates**
+
+```shellscript
+# Generate với template
+flowchart2c convert input.mmd --template stm32
+flowchart2c convert input.mmd --template arduino
+```
+
+- STM32 HAL template
+- Arduino template
+- Bare-metal template
+
+
+### 10. **VS Code Extension**
+
+- Syntax highlighting cho annotated Mermaid
+- Live preview C code
+- One-click convert
+- Integrated với build system
+
+
+## Phase 4: Advanced Features (1-2 tháng)
+
+### 11. **Reverse Engineering**
+
+```shellscript
+# C code -> Flowchart
+flowchart2c reverse main.c --output diagram.mmd
+```
+
+- Parse C code thành flowchart
+- Useful cho documentation
+
+
+### 12. **Multi-file Projects**
+
+```plaintext
+project/
+  ├── main.mmd -> main.c
+  ├── utils.mmd -> utils.c/utils.h
+  └── config.mmd -> config.h
+```
+
+- Generate header files
+- Handle dependencies
+- Build system integration (Makefile/CMake)
+
+
+### 13. **AI-Powered Enhancement**
+
+- Dùng LLM để optimize generated code
+- Suggest improvements
+- Auto-comment generation
+- Bug detection
+
+
+### 14. **Web-based Editor**
+
+- Draw flowchart trực quan
+- Real-time C code preview
+- Share & collaborate
+- Template library

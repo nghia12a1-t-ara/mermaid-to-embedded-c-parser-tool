@@ -1,0 +1,12 @@
+flowchart TD
+    Start([Start]) --> Init[int mode = 2]
+    Init --> Switch{mode}
+    Switch -->|0| Case0[int speed = 100]
+    Switch -->|1| Case1[int speed = 200]
+    Switch -->|2| Case2[int speed = 300]
+    Switch -->|default| CaseDefault[int speed = 0]
+    Case0 --> Process[/Process speed/]
+    Case1 --> Process
+    Case2 --> Process
+    CaseDefault --> Process
+    Process --> End([End])

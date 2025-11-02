@@ -1,0 +1,8 @@
+flowchart TD
+    Start([Start]) --> InitVars[u32 a = 5<br/>u32 b = 10]
+    InitVars --> CallSum[result = calculate_sum a, b]
+    CallSum --> CheckResult{result > 10?}
+    CheckResult -->|Yes| CallPrint[Call print_result]
+    CheckResult -->|No| SetZero[result = 0]
+    CallPrint --> End([End])
+    SetZero --> End

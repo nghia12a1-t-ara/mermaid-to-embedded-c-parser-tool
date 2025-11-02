@@ -1,0 +1,12 @@
+flowchart LR
+    Start([Start]) --> InitVars[Variables Init]
+    InitVars --> IntVar[int counter = 0]
+    IntVar --> FloatVar[float temperature = 25.5]
+    FloatVar --> CharVar[char status = 'A']
+    CharVar --> UintVar[uint8_t flag = 1]
+    UintVar --> Process{flag == 1?}
+    Process -->|Yes| Calc[temperature = temperature * 1.8 + 32]
+    Process -->|No| Skip[counter = counter + 1]
+    Calc --> Output[/Print temperature/]
+    Skip --> Output
+    Output --> End([End])
